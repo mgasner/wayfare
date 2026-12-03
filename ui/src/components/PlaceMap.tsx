@@ -1,9 +1,13 @@
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useEffect, useRef, useState } from "react";
 import type { Area, Meal, PlaceCard } from "../../../shared/records";
 import { SketchMap } from "./SketchMap";
 import "./place-map.css";
+
+// The bundle resolves the worker relative to itself, and Vite does not emit it there.
+maplibregl.setWorkerUrl(workerUrl);
 
 export const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
